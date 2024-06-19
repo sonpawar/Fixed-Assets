@@ -1,9 +1,0 @@
-/*MCI_REF_ACTIVITY_TYPE*/
-
-TRUNCATE TABLE `MCI_REF_ACTIVITY_TYPE`;
-
-INSERT INTO `MCI_REF_ACTIVITY_TYPE` (`ACTIVITY_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`,`IS_ACTIVE`) VALUES
-('1', 'User', '1', 'sgantaya', CURRENT_TIMESTAMP(), 'sgantaya', CURRENT_TIMESTAMP(), 1),
-('2', 'System', '2', 'sgantaya', CURRENT_TIMESTAMP(), 'sgantaya', CURRENT_TIMESTAMP(), 1),
-('3', 'Integration', '3', 'sgantaya', CURRENT_TIMESTAMP(), 'sgantaya', CURRENT_TIMESTAMP(), 1),
-('4', 'Error', '4', 'sgantaya', CURRENT_TIMESTAMP(), 'sgantaya', CURRENT_TIMESTAMP(), 1);

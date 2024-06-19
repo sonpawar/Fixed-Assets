@@ -1,0 +1,11 @@
+
+/*FA_REF_RECOMMENDATION*/
+
+TRUNCATE TABLE `FA_REF_RECOMMENDATION`;
+
+INSERT INTO `FA_REF_RECOMMENDATION` (`RECOMMENDATION_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
+(1, 'Buy New', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(2, 'Reuse', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 'Refurb then Reuse', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(4, 'Loan', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(5, 'Other', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);

@@ -1,0 +1,14 @@
+
+/*FA_REF_SITE*/
+
+CREATE TABLE IF NOT EXISTS `FA_REF_SITE` (
+  `SITE_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(255) DEFAULT NULL,
+  `SORT_ORDER` int(11) DEFAULT NULL,
+  `CREATED_BY` varchar(50) DEFAULT NULL,
+  `CREATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `UPDATED_BY` varchar(50) DEFAULT NULL,
+  `UPDATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `IS_ACTIVE` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`SITE_ID`)
+);

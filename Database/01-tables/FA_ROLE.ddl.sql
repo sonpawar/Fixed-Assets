@@ -1,0 +1,14 @@
+
+/*FA_ROLE*/
+
+CREATE TABLE IF NOT EXISTS `FA_ROLE` (
+  `ROLE_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(255) DEFAULT NULL,
+  `RANK` int(11) NOT NULL DEFAULT 0,
+  `CREATED_BY` varchar(255) DEFAULT NULL,
+  `CREATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `UPDATED_BY` varchar(255) DEFAULT NULL,
+  `UPDATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `IS_ACTIVE` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`ROLE_ID`)
+);

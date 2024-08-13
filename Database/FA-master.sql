@@ -1215,6 +1215,20 @@ CREATE TABLE IF NOT EXISTS `FA_REF_REQUESTOR_NOTIFIED` (
 	PRIMARY KEY (`REQUESTOR_NOTIFIED_ID`)
 );
 
+/*FA_REF_ROLE*/
+
+CREATE TABLE IF NOT EXISTS `FA_REF_ROLE` (
+  `ROLE_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(255) DEFAULT NULL,
+  `RANK` int(11) NOT NULL DEFAULT 0,
+  `CREATED_BY` varchar(255) DEFAULT NULL,
+  `CREATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `UPDATED_BY` varchar(255) DEFAULT NULL,
+  `UPDATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `IS_ACTIVE` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`ROLE_ID`)
+);
+
 /*FA_REF_SALE_TYPE*/
 
 CREATE TABLE IF NOT EXISTS `FA_REF_SALE_TYPE` (
@@ -1402,20 +1416,6 @@ CREATE TABLE IF NOT EXISTS `FA_REQUEST` (
 	PRIMARY KEY (`REQUEST_ID`)
 );
 
-/*FA_ROLE*/
-
-CREATE TABLE IF NOT EXISTS `FA_ROLE` (
-  `ROLE_ID` int(11) NOT NULL AUTO_INCREMENT,
-  `NAME` varchar(255) DEFAULT NULL,
-  `RANK` int(11) NOT NULL DEFAULT 0,
-  `CREATED_BY` varchar(255) DEFAULT NULL,
-  `CREATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
-  `UPDATED_BY` varchar(255) DEFAULT NULL,
-  `UPDATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
-  `IS_ACTIVE` tinyint(1) NOT NULL DEFAULT 1,
-  PRIMARY KEY (`ROLE_ID`)
-);
-
 /*FA_ROLE_USER*/
 
 CREATE TABLE IF NOT EXISTS `FA_ROLE_USER` (
@@ -1525,6 +1525,11 @@ CALL IDEM_SP_DDL_UTIL_ADD_CONSTRAINT_IF_NOT_EXISTS('FA_REF_ASSET_CATEGORY', 'FK_
 
 /*FA_DOCUMENTS_LOG*/
 CALL IDEM_SP_DDL_UTIL_ADD_CONSTRAINT_IF_NOT_EXISTS('FA_DOCUMENTS', 'FK_FA_DOCUMENTS_DOCUMENT_TYPE_ID', 'FOREIGN KEY', 'FOREIGN KEY (`DOCUMENT_TYPE_ID`) REFERENCES `FA_REF_DOCUMENT_TYPE` (`DOCUMENT_TYPE_ID`)');
+
+/*FA_ROLE_USER_LOG*/
+CALL IDEM_SP_DDL_UTIL_ADD_CONSTRAINT_IF_NOT_EXISTS('FA_ROLE_USER', 'FK_FA_ROLE_USER_ROLE_ID', 'FOREIGN KEY', 'FOREIGN KEY (`ROLE_ID`) REFERENCES `FA_REF_ROLE` (`ROLE_ID`)');
+
+CALL IDEM_SP_DDL_UTIL_ADD_CONSTRAINT_IF_NOT_EXISTS('FA_ROLE_USER', 'FK_FA_ROLE_USER_PLANT_ID', 'FOREIGN KEY', 'FOREIGN KEY (`PLANT_ID`) REFERENCES `FA_REF_PLANT` (`PLANT_ID`)');
 
 
 
@@ -25687,6 +25692,35 @@ INSERT INTO `FA_REF_WBS_ELEMENT` (`WBS_ELEMENT_ID`, `NAME`, `PROJECT_ID`, `COST_
 (19247, 'N.24.MSA.046.300', 1, 29, 18579, '', CURRENT_TIMESTAMP(), '', CURRENT_TIMESTAMP(), 0),
 (19248, 'E.24.663.270.015', 1, 386, 18580, '', CURRENT_TIMESTAMP(), '', CURRENT_TIMESTAMP(), 0),
 (19249, 'N.24.PDG.063.504', 1, 74, 18581, '', CURRENT_TIMESTAMP(), '', CURRENT_TIMESTAMP(), 0);
+
+/*FA_REF_ROLE*/
+
+TRUNCATE TABLE `FA_REF_ROLE`;
+
+INSERT INTO `FA_REF_ROLE` (`ROLE_ID`, `NAME`, `RANK`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
+(1, 'FA Asset Team Master', 0, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(2, 'FA ME Asset Team Level C', 8, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(3, 'FA ME Asset Team Level D', 7, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(4, 'FA ME Asset Team Level LL6', 6, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(5, 'FA ME Asset Team Level LL5', 5, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(6, 'FA ME Asset Team Level LL4', 4, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(7, 'FA ME Asset Team Level LL3', 3, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(8, 'FA ME Asset Team Level LL2', 2, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(9, 'FA ME Asset Team CEO', 1, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(10, 'FA Finance Business Partner Level C', 8, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(11, 'FA Finance Business Partner Level D', 7, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(12, 'FA Finance Business Partner LL6', 6, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(13, 'FA Finance Business Partner LL5', 5, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(14, 'FA Finance Business Partner LL4', 4, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(15, 'FA Finance Business Partner LL3', 3, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(16, 'FA Finance Business Partner CFO', 2, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(17, 'FA Fixed Asset Finance Team', 0, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(18, 'FA Environmental Representative', 0, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(19, 'FA Internal Buyer', 0, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(20, 'FA External Buyer', 0, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(21, 'FA Super User', 0, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(22, 'FA Procurement Team', 0, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(23, 'FA Legal Team', 0, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1);
 SET FOREIGN_KEY_CHECKS = 1;
 -- FA Master SQL Build Complete
 

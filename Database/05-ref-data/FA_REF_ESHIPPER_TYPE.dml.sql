@@ -1,0 +1,9 @@
+
+/*FA_REF_ESHIPPER_TYPE*/
+
+TRUNCATE TABLE `FA_REF_ESHIPPER_TYPE`;
+
+INSERT INTO `FA_REF_ESHIPPER_TYPE` (`ESHIPPER_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
+(1, 'Disposal', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(2, 'Fixed Asset Movement', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 'Emergency Out of Hours', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);

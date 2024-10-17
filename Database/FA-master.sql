@@ -4454,11 +4454,11 @@ INSERT INTO `FA_REF_STATION` (`STATION_ID`, `NAME`, `AREA_ZONE_ID`, `SORT_ORDER`
 TRUNCATE TABLE `FA_REF_TASK_SLA`;
 
 INSERT INTO `FA_REF_TASK_SLA` (`TASK_SLA_ID`, `TASK_TYPE_ID`, `IS_HOURLY`, `SLA`, `DAYS_OF_FREQUENCY`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
-(1, 1, 0, 5, NULL, 'srajawat', '2024-10-13 20:45:55', 'srajawat', '2024-10-13 20:45:55', 1),
-(2, 4, 0, 5, 2, 'srajawat', '2024-10-13 20:45:55', 'srajawat', '2024-10-13 20:45:55', 1),
-(3, 4, 0, 1, 1, 'srajawat', '2024-10-13 20:45:55', 'srajawat', '2024-10-13 20:45:55', 1),
-(4, 5, 0, 5, 5, 'srajawat', '2024-10-13 20:45:55', 'srajawat', '2024-10-13 20:45:55', 1),
-(5, 5, 0, 2, 2, 'srajawat', '2024-10-13 20:45:55', 'srajawat', '2024-10-13 20:45:55', 1);
+(1, 1, 0, 5, NULL, 'srajawat', CCURRENT_TIMESTAMP(), 'srajawat', CCURRENT_TIMESTAMP(), 1),
+(2, 4, 0, 5, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 4, 0, 1, 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(4, 5, 0, 5, 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(5, 5, 0, 2, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_TASK_STATUS*/
 
@@ -4480,7 +4480,9 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (3, 'Raise E-shipper for Request', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (4, 'Acknowledge Received Asset', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (5, 'Confirm Functional Location of Assets', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(6, 'Update Transport Information for Request', 6, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1);
+(6, 'Update Transport Information for Request', 6, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(7, 'Update Functional Location', 7, 'agupta67', CURRENT_TIMESTAMP(), 'agupta67', CURRENT_TIMESTAMP(), 1),
+(8, 'Update Fixed Asset Register', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 /*FA_REF_VEHICLE_LINE*/
 
 TRUNCATE TABLE `FA_REF_VEHICLE_LINE`;

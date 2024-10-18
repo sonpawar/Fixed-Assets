@@ -8,4 +8,7 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (2, 'Request - Edit Request', 2, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (3, 'Raise E-shipper for Request', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (4, 'Acknowledge Received Asset', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(5, 'Confirm Functional Location of Assets', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(5, 'Confirm Functional Location of Assets', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(6, 'Update Transport Information for Request', 6, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(7, 'Update Functional Location', 7, 'agupta67', CURRENT_TIMESTAMP(), 'agupta67', CURRENT_TIMESTAMP(), 1),
+(8, 'Update Fixed Asset Register', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);

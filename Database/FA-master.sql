@@ -2762,7 +2762,8 @@ INSERT INTO `FA_REF_ASSET_STATUS` (`ASSET_STATUS_ID`, `NAME`, `SORT_ORDER`, `CRE
 (6, 'For Scrap', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (7, 'Request Raised', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (8, 'On Hold', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(9, 'Reserved', 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(9, 'Reserved', 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(10, 'In Use', 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_ASSET_SUB_CATEGORY*/
 
@@ -4454,7 +4455,7 @@ INSERT INTO `FA_REF_STATION` (`STATION_ID`, `NAME`, `AREA_ZONE_ID`, `SORT_ORDER`
 TRUNCATE TABLE `FA_REF_TASK_SLA`;
 
 INSERT INTO `FA_REF_TASK_SLA` (`TASK_SLA_ID`, `TASK_TYPE_ID`, `IS_HOURLY`, `SLA`, `DAYS_OF_FREQUENCY`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
-(1, 1, 0, 5, NULL, 'srajawat', CCURRENT_TIMESTAMP(), 'srajawat', CCURRENT_TIMESTAMP(), 1),
+(1, 1, 0, 5, NULL, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat',CURRENT_TIMESTAMP(), 1),
 (2, 4, 0, 5, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (3, 4, 0, 1, 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (4, 5, 0, 5, 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),

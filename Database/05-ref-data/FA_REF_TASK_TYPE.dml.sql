@@ -15,4 +15,7 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (9, 'Update Transport Information for Returned Asset(s) in Request', 9, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (10, 'Raise E-shipper for Returned Asset(s) in Request', 10, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (11, 'Confirm Functional Location of Returned Assets in E-Shipper', 11, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
-(12, 'Acknowledge Received Returned Asset(s) in E-Shipper', 12, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1);
+(12, 'Acknowledge Received Returned Asset(s) in E-Shipper', 12, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(13, 'Manage Assets from Cancelled E-Shipper', 13, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
+(14, 'Update Transport Information for Cancelled Asset(s) in Eshipper Request', 14, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
+(15, 'Raise E-shipper for Cancelled Asset(s) in Eshipper Request', 15, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1);

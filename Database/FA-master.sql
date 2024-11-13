@@ -3978,7 +3978,10 @@ INSERT INTO `FA_REF_ENTITY_TYPE` (`ENTITY_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREAT
 (15, 'Task', 15, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (16, 'Document', 16, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (17, 'Model Year', 17, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
-(18, 'Manufacturer', 18, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1);
+(18, 'Manufacturer', 18, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(19, 'Area of Business', 19, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(20, 'Asset Class', 20, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(21, 'Plant', 21, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_EQUIPMENT_IDENTIFIED*/
 
@@ -4647,11 +4650,14 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (5, 'Confirm Functional Location of Assets', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (6, 'Update Transport Information for Request', 6, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (7, 'Update Functional Location', 7, 'agupta67', CURRENT_TIMESTAMP(), 'agupta67', CURRENT_TIMESTAMP(), 0),
-(8, 'Update Fixed Asset Register', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(8, 'Update Fixed Asset Register for Assets on E-Shipper', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (9, 'Update Transport Information for Returned Asset(s) in Request', 9, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (10, 'Raise E-shipper for Returned Asset(s) in Request', 10, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (11, 'Confirm Functional Location of Returned Assets in E-Shipper', 11, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
-(12, 'Acknowledge Received Returned Asset(s) in E-Shipper', 12, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1);
+(12, 'Acknowledge Received Returned Asset(s) in E-Shipper', 12, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(13, 'Manage Assets from Cancelled E-Shipper', 13, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
+(14, 'Update Transport Information for Cancelled Asset(s) in Eshipper Request', 14, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
+(15, 'Raise E-shipper for Cancelled Asset(s) in Eshipper Request', 15, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1);
 /*FA_REF_VEHICLE_LINE*/
 
 TRUNCATE TABLE `FA_REF_VEHICLE_LINE`;

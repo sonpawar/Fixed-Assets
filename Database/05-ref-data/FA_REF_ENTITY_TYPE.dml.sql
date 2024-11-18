@@ -20,4 +20,8 @@ INSERT INTO `FA_REF_ENTITY_TYPE` (`ENTITY_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREAT
 (14, 'FA Environmental Representative', 14, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (15, 'Task', 15, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (16, 'Document', 16, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(17, 'Model Year', 17, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1);
+(17, 'Model Year', 17, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(18, 'Manufacturer', 18, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(19, 'Area of Business', 19, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(20, 'Asset Class', 20, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(21, 'Plant', 21, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1);

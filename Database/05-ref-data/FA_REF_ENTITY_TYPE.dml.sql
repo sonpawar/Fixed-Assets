@@ -24,4 +24,9 @@ INSERT INTO `FA_REF_ENTITY_TYPE` (`ENTITY_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREAT
 (18, 'Manufacturer', 18, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (19, 'Area of Business', 19, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
 (20, 'Asset Class', 20, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
-(21, 'Plant', 21, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1);
+(21, 'Plant', 21, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(22, 'Building', 22, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(23, 'Area', 23, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(24, 'Zone', 24, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(25, 'Vehicle Line', 25, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(26, 'Station', 26, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1);

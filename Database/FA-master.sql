@@ -594,6 +594,25 @@ CREATE TABLE IF NOT EXISTS `FA_ASSET_REQUESTS` (
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET_REQUESTS', 'STATUS_ID', 'INT(11) DEFAULT NULL', 'REQUEST_ID');
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET_REQUESTS', 'ASSET_COUNT', 'INT(11) DEFAULT NULL', 'ASSET_ID');
 
+
+CREATE TABLE IF NOT EXISTS `FA_DISPOSAL_APPROVAL` (
+  `DISPOSAL_APPROVAL_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `DISPOSAL_ID` int(11) DEFAULT NULL,
+  `APPROVER_APPIAN_USER_ID` varchar(255) DEFAULT NULL,
+  `APPROVAL_RULE_ID` int(11) DEFAULT NULL,
+  `IS_EIA` tinyint(1) DEFAULT NULL,
+  `IS_OPERATIONAL` tinyint(1) DEFAULT NULL,
+  `IS_FINANCE` tinyint(1) DEFAULT NULL,
+  `APPROVED_BY` varchar(255) DEFAULT NULL,
+  `APPROVED_ON` datetime DEFAULT NULL,
+  `CREATED_BY` varchar(255) DEFAULT NULL,
+  `CREATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `UPDATED_BY` varchar(255) DEFAULT NULL,
+  `UPDATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `IS_ACTIVE` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`DISPOSAL_APPROVAL_ID`)
+); 
+
 /*FA_DISPOSAL_NOTE*/
 
 CREATE TABLE IF NOT EXISTS `FA_DISPOSAL_NOTE` (
@@ -615,6 +634,14 @@ CREATE TABLE IF NOT EXISTS `FA_DISPOSAL_NOTE` (
 	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
 	PRIMARY KEY (`DISPOSAL_NOTE_ID`)
 );
+
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_NOTE', 'OPERATION_ID', 'INT(11) DEFAULT NULL', 'DESCRIPTION');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_NOTE', 'PLANT_ID', 'INT(11) DEFAULT NULL', 'OPERATION_ID');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_NOTE', 'BUILDING_ID', 'INT(11) DEFAULT NULL', 'PLANT_ID');
+CALL IDEM_SP_DDL_UTIL_DROP_FIELD_IF_EXISTS ('FA_DISPOSAL_NOTE', 'LOCATION_ID');
+
+
+
 
 /*FA_DISPOSAL_NOTE_ENVIRONMENTAL_CONSIDERATION*/
 
@@ -3409,26 +3436,27 @@ INSERT INTO `FA_REF_ASSET_TYPE` (`ASSET_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED
 TRUNCATE TABLE `FA_REF_BUILDING`;
 
 INSERT INTO `FA_REF_BUILDING` (`BUILDING_ID`, `NAME`, `PLANT_ID`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
-(1, 'Press Shop', NULL, 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(2, 'BS1', NULL, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(3, 'BS2', NULL, 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(4, 'BS3', NULL, 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(5, 'BS4 (JEA)', NULL, 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(6, 'Body Shop', NULL, 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(7, 'Paint Shop', NULL, 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(8, 'FA1', NULL, 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(9, 'FA2', NULL, 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(10, 'FA3', NULL, 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(11, 'Trim & Final', NULL, 11, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(12, 'Mod 1', NULL, 12, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(13, 'Mod 2', NULL, 13, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(14, 'Mod 3', NULL, 14, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(15, 'Mod 4', NULL, 15, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(16, 'Mod 5', NULL, 16, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(17, 'Mod 6', NULL, 17, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(1, 'Press Shop', 1, 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(2, 'BS1', 2, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 'BS2', 3, 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(4, 'BS3', 4, 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(5, 'BS4 (JEA)', 5, 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(6, 'Body Shop', 6, 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(7, 'Paint Shop', 7, 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(8, 'FA1', 8, 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(9, 'FA2', 9, 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(10, 'FA3', 10, 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(11, 'Trim & Final', 11, 11, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(12, 'Mod 1', 12, 12, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(13, 'Mod 2', 13, 13, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(14, 'Mod 3', 14, 14, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(15, 'Mod 4', 1, 15, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(16, 'Mod 5', 2, 16, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(17, 'Mod 6', 3, 17, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (18, 'BC01', 2, 18, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (19, 'BC02', 3, 29, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(20, 'FA03', 11, 20, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(20, 'FA03', 11, 20, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(21, 'Mod 4', 14, 21, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_COST_CENTER*/
 
@@ -4097,11 +4125,14 @@ INSERT INTO `FA_REF_CURRENCY` (`CURRENCY_ID`, `NAME`, `ISO_CODE`, `SORT_ORDER`, 
 TRUNCATE TABLE `FA_REF_DISPOSAL_NOTE_STATUS`;
 
 INSERT INTO `FA_REF_DISPOSAL_NOTE_STATUS` (`DISPOSAL_NOTE_STATUS_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
-(1, 'Raised', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(2, 'In Query', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(3, 'Approved', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(4, 'Rejected', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(5, 'Re-assign', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(1, 'Draft', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(2, 'Raised', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 'In Query', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(4, 'Approval In Progress', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(5, 'Approved', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(6, 'Rejected', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(7, 'Re-assign', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(8, 'Deleted', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_DOCUMENT_TYPE*/
 
@@ -4150,7 +4181,12 @@ INSERT INTO `FA_REF_ENTITY_TYPE` (`ENTITY_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREAT
 (18, 'Manufacturer', 18, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (19, 'Area of Business', 19, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
 (20, 'Asset Class', 20, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
-(21, 'Plant', 21, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1);
+(21, 'Plant', 21, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(22, 'Building', 22, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(23, 'Area', 23, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(24, 'Zone', 24, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
+(25, 'Vehicle Line', 25, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(26, 'Station', 26, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_EQUIPMENT_IDENTIFIED*/
 

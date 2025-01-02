@@ -662,6 +662,8 @@ CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_NOTE', 'IS_FOR_SALE'
 
 CALL IDEM_SP_DDL_UTIL_MODIFY_FIELD_IF_EXISTS ('FA_DISPOSAL_NOTE', 'DESCRIPTION', 'VARCHAR(4000) DEFAULT NULL', 'DISPOSAL_NOTE_ID');
 
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_NOTE', 'COMMENTS', 'varchar(4000) DEFAULT NULL', 'STATUS_ID');
+
 
 
 
@@ -941,6 +943,9 @@ CREATE TABLE IF NOT EXISTS `FA_REF_ASSET_CATEGORY` (
 	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
 	PRIMARY KEY (`ASSET_CATEGORY_ID`)
 );
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_REF_ASSET_CATEGORY', 'ASSET_CLASS_ID', 'int(11) DEFAULT NULL', 'ASSET_TYPE_ID');
+
+CALL IDEM_SP_DDL_UTIL_ADD_CONSTRAINT_IF_NOT_EXISTS('FA_REF_ASSET_CATEGORY', 'FK_FA_REF_ASSET_CATEGORY_ASSET_CLASS_ID', 'FOREIGN KEY', 'FOREIGN KEY (`ASSET_CLASS_ID`) REFERENCES `FA_REF_ASSET_CLASS` (`ASSET_CLASS_ID`)');
 
 
 /*FA_REF_ASSET_CLASS*/
@@ -3079,20 +3084,20 @@ INSERT INTO `FA_REF_AREA_ZONE` (`AREA_ZONE_ID`, `NAME`, `AREA_ID`, `SORT_ORDER`,
 
 TRUNCATE TABLE `FA_REF_ASSET_CATEGORY`;
 
-INSERT INTO `FA_REF_ASSET_CATEGORY` (`ASSET_CATEGORY_ID`, `ASSET_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
-(1, 1, 'Cell Safety & Equipment', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(2, 1, 'Conveyors / Component transfer', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(3, 1, 'Installation Material', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(4, 1, 'Joining Technologies', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(5, 1, 'Metrology & Inspection', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(6, 1, 'Motors & Gearboxes', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(7, 1, 'Other', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(8, 1, 'Robot & Tracks', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(9, 1, 'Robot Grippers', 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(10, 1, 'Sealer Application', 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(11, 1, 'Tooling Auto / Manual Assay Jigs', 11, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(12, 1, 'Zone - Facilities', 12, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(13, 1, 'Zone - Vendor Standards & Controls', 13, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+INSERT INTO `FA_REF_ASSET_CATEGORY` (`ASSET_CATEGORY_ID`, `ASSET_TYPE_ID`, `ASSET_CLASS_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
+(1, 1,1, 'Cell Safety & Equipment', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(2, 1,2, 'Conveyors / Component transfer', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 1,3, 'Installation Material', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(4, 1, 4,'Joining Technologies', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(5, 1,5, 'Metrology & Inspection', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(6, 1,6, 'Motors & Gearboxes', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(7, 1,7, 'Other', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(8, 1, 8,'Robot & Tracks', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(9, 1,9, 'Robot Grippers', 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(10, 1,10, 'Sealer Application', 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(11, 1,11, 'Tooling Auto / Manual Assay Jigs', 11, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(12, 1,12, 'Zone - Facilities', 12, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(13, 1, 13,'Zone - Vendor Standards & Controls', 13, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_ASSET_CLASS*/
 
@@ -3495,6 +3500,16 @@ INSERT INTO `FA_REF_BUILDING` (`BUILDING_ID`, `NAME`, `PLANT_ID`, `SORT_ORDER`, 
 (19, 'BC02', 3, 29, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (20, 'FA03', 11, 20, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (21, 'Mod 4', 14, 21, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+
+/*FA_REF_BUSINESS_PRIORITY_FOR_SALE*/
+
+TRUNCATE TABLE `FA_REF_BUSINESS_PRIORITY_FOR_SALE`;
+
+INSERT INTO `FA_REF_BUSINESS_PRIORITY_FOR_SALE`(`BUSINESS_PRIORITY_FOR_SALE_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES 
+(1, 'Removed by a deadline', 1, 'bnaroju', current_timestamp(), 'bnaroju', current_timestamp(), 1),
+(2, 'To maximise profit', 2, 'bnaroju', current_timestamp(), 'bnaroju', current_timestamp(), 1),
+(3, 'Decommissioning', 3, 'bnaroju', current_timestamp(), 'bnaroju', current_timestamp(), 1),
+(4, 'Other', 4, 'bnaroju', current_timestamp(), 'bnaroju', current_timestamp(), 1);
 
 /*FA_REF_COST_CENTER*/
 
@@ -4224,7 +4239,9 @@ INSERT INTO `FA_REF_ENTITY_TYPE` (`ENTITY_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREAT
 (23, 'Area', 23, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (24, 'Zone', 24, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (25, 'Vehicle Line', 25, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
-(26, 'Station', 26, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1);
+(26, 'Station', 26, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
+(27, 'Asset Category', 27, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
+(28, 'Asset Sub Category', 28, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_EQUIPMENT_IDENTIFIED*/
 

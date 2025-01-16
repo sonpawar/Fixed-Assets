@@ -5235,7 +5235,9 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (13, 'Manage Assets from Cancelled E-Shipper', 13, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
 (14, 'Update Transport Information for Cancelled Asset(s) in Eshipper Request', 14, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
 (15, 'Raise E-shipper for Cancelled Asset(s) in Eshipper Request', 15, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
-(16, 'Review Disposal Note', 16, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(16, 'Review Disposal Note', 16, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(17, 'Query for Disposal Note', 17, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
+(18, 'Select Approvers for Disposal Note', 18, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1);
 /*FA_REF_VEHICLE_LINE*/
 
 TRUNCATE TABLE `FA_REF_VEHICLE_LINE`;

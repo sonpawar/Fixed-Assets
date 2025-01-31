@@ -4604,7 +4604,8 @@ INSERT INTO `FA_REF_ROLE` (`ROLE_ID`, `NAME`, `RANK`, `ROLE_GROUP`, `CREATED_BY`
 (20, 'FA External Buyer', 0, 7, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
 (21, 'FA Super User', 0, 8, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
 (22, 'FA Procurement Team', 0, 9, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
-(23, 'FA Legal Team', 0, 10, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1);
+(23, 'FA Legal Team', 0, 10, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(24, 'FA Transactional Representative', 0, 11, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1);
 
 /*FA_REF_SITE*/
 

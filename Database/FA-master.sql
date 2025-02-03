@@ -854,6 +854,11 @@ CREATE TABLE IF NOT EXISTS `FA_EXTERNAL_BUYERS` (
 	PRIMARY KEY (`EXTERNAL_BUYERS_ID`)
 );
 
+CALL IDEM_SP_DDL_UTIL_DROP_FIELD_IF_EXISTS ('FA_EXTERNAL_BUYERS', 'DISPOSAL_ID');
+
+
+
+
 /*FA_INTEREST*/
 
 CREATE TABLE IF NOT EXISTS `FA_INTEREST` (
@@ -4606,6 +4611,14 @@ INSERT INTO `FA_REF_ROLE` (`ROLE_ID`, `NAME`, `RANK`, `ROLE_GROUP`, `CREATED_BY`
 (22, 'FA Procurement Team', 0, 9, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
 (23, 'FA Legal Team', 0, 10, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
 (24, 'FA Transactional Representative', 0, 11, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1);
+
+/*FA_REF_SALE_TYPE*/
+
+TRUNCATE TABLE `FA_REF_SALE_TYPE`;
+
+INSERT INTO `FA_REF_SALE_TYPE` (`SALE_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
+(1, 'Sale', 1, 'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1),
+(2, 'Auction', 2,  'srajawat', current_timestamp(), 'srajawat', current_timestamp(), 1);
 
 /*FA_REF_SITE*/
 

@@ -11,4 +11,5 @@ INSERT INTO `FA_REF_DOCUMENT_TYPE` (`DOCUMENT_TYPE_ID`, `NAME`, `SORT_ORDER`, `C
 (5, 'Pre Onboarding Document', 5, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
 (6, 'Custom Document', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (7, 'Sale Agreement', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(8, 'Payment Receipt', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(8, 'Payment Receipt', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(9, 'Signed Pre Onboarding Document', 9, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1);

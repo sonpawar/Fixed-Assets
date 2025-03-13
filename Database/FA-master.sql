@@ -638,6 +638,9 @@ CREATE TABLE IF NOT EXISTS `FA_ASSET_QUOTE` (
   PRIMARY KEY (`ASSET_QUOTE_ID`)
 );
 
+
+CALL IDEM_SP_DDL_UTIL_RENAME_FIELD_IF_EXISTS ('FA_ASSET_QUOTE', 'ASSET_DISPOSAL_NOTE_BATCH_ID', 'ASSET_ID', 'int(11) NOT NULL', 'QUOTE_ID');
+
 /*FA_ASSET_QUOTE_ESHIPPER*/
 
 CREATE TABLE IF NOT EXISTS `FA_ASSET_QUOTE_ESHIPPER` (
@@ -5082,12 +5085,11 @@ INSERT INTO `FA_REF_QUOTE_STATUS` (`QUOTE_STATUS_ID`, `NAME`, `SORT_ORDER`, `CRE
 (7, 'Sale Accepted', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (8, 'Sale Rejected', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (9, 'Sale Agreement Uploaded', 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(10, 'Sale Rejected', 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(11, 'Awaiting Collection', 11, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(12, 'Partially Collected', 12, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(13, 'Delivery confirmed – Database updates required', 13, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(14, 'Finance Admin Required', 14, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(15, 'Complete', 15, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(10, 'Awaiting Collection', 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(11, 'Partially Collected', 11, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(12, 'Delivery confirmed – Database updates required', 12, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(13, 'Finance Admin Required', 13, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(14, 'Complete', 14, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_RECOMMENDATION*/
 

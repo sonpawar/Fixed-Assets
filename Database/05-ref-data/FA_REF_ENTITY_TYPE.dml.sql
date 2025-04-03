@@ -32,4 +32,5 @@ INSERT INTO `FA_REF_ENTITY_TYPE` (`ENTITY_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREAT
 (26, 'Station', 26, 'bnaroju', CURRENT_TIMESTAMP(), 'bnaroju', CURRENT_TIMESTAMP(), 1),
 (27, 'Asset Category', 27, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
 (28, 'Asset Sub Category', 28, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
-(29, 'Message', 29, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(29, 'Message', 29, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(30, 'Sale', 30, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);

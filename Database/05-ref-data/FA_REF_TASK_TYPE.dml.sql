@@ -29,4 +29,5 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (23, 'Acknowledge Offer for Sale', 23, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (24, 'Upload Sales Agreement', 24, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (25, 'Add E-tracker Number', 25, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(26, 'Mark Invoice as Paid', 26, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(26, 'Mark Invoice as Paid', 26, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(27, 'Update Transport Information for Remaining Asset(s)', 27, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1);

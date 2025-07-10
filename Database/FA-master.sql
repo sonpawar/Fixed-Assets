@@ -4042,7 +4042,8 @@ INSERT INTO `FA_REF_ASSET_STATUS` (`ASSET_STATUS_ID`, `NAME`, `SORT_ORDER`, `CRE
 (10, 'Sold', 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (11, 'Scrapped', 11, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (12, 'In Use', 12, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(13, 'Not In Use', 13, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(13, 'Not In Use', 13, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(14, 'For Aftermarket', 14, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
 /*FA_REF_ASSET_SUB_CATEGORY*/
 
@@ -6332,7 +6333,10 @@ INSERT INTO `FA_REF_TASK_SLA` (`TASK_SLA_ID`, `TASK_TYPE_ID`, `IS_HOURLY`, `SLA`
 (2, 4, 0, 5, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (3, 4, 0, 1, 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (4, 5, 0, 5, 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(5, 5, 0, 2, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(5, 5, 0, 2, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(6, 16, 0, 3, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(7, 31, 0, 3, 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+
 
 /*FA_REF_TASK_STATUS*/
 

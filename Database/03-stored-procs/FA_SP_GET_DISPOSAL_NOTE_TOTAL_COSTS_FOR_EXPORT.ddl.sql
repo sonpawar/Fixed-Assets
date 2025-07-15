@@ -12,6 +12,10 @@ BEGIN
 	*********************************************************************************/	
 
 	/*Implementation*/
+	
+	DELETE FROM FA_STG_DISPOSAL_NOTE_TOTAL_COSTS 
+	WHERE DISPOSAL_NOTE_ID IN 
+   (SELECT DISPOSAL_NOTE_ID FROM `FA_ASSET_DISPOSAL_NOTE` WHERE `DISPOSAL_NOTE_ID` = IN_DISPOSAL_NOTE_ID AND `IS_ACTIVE` = 1);
 
 	INSERT INTO `FA_STG_DISPOSAL_NOTE_TOTAL_COSTS`
 	(

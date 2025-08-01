@@ -1,0 +1,26 @@
+/*START - FA_SP_TRUNCATE_LOCATION_STG_DATA*/
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS FA_SP_TRUNCATE_LOCATION_STG_DATA;$$
+CREATE PROCEDURE FA_SP_TRUNCATE_LOCATION_STG_DATA ()
+BEGIN
+
+
+
+	/********************************************************************************
+	JIRA: APPIAN-17223
+	Created By: Sweety
+	Created On: 31/07/2025
+	*********************************************************************************/	
+
+	/*Implementation*/
+	TRUNCATE TABLE FA_STG_REF_PLANT;
+	TRUNCATE TABLE FA_STG_REF_BUILDING;
+	TRUNCATE TABLE FA_STG_REF_AREA;
+	TRUNCATE TABLE FA_STG_REF_AREA_ZONE;
+	TRUNCATE TABLE FA_STG_REF_STATION;
+
+END$$
+DELIMITER ;
+
+/*END - FA_SP_TRUNCATE_LOCATION_STG_DATA*/

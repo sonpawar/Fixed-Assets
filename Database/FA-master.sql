@@ -449,7 +449,12 @@ CALL IDEM_SP_DDL_UTIL_DROP_FIELD_IF_EXISTS ('FA_ASSET', 'LINE_BUILDER');
 CALL IDEM_SP_DDL_UTIL_DROP_FIELD_IF_EXISTS ('FA_ASSET', 'ZONE_ID');
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'COST_CENTRE_ID', 'INT(11) DEFAULT NULL', 'PROJECT_ID');
 CALL IDEM_SP_DDL_UTIL_MODIFY_FIELD_IF_EXISTS ('FA_ASSET', 'SITE_VISIT_DATE_TIME', 'DATETIME DEFAULT NULL', 'BUSINESS_PRIORITY_FOR_SALE_OTHER');
-
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'WBS_ELEMENT', 'VARCHAR(255) DEFAULT NULL', 'WBS_ELEMENT_ID');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'VENDOR_ACCOUNT_NUMBER', 'VARCHAR(255) DEFAULT NULL', 'WBS_ELEMENT');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'COST_CENTRE', 'VARCHAR(255) DEFAULT NULL', 'COST_CENTRE_ID');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'BASE', 'VARCHAR(255) DEFAULT NULL', 'SUFFIX');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'FISCAL_YEAR_ID','INT(11) DEFAULT NULL', 'YEAR_OF_ACQUISITION');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'SUPPLIER_NAME','VARCHAR(255) DEFAULT NULL', 'SUPPLIER_ID');
 
 /*FA_ASSET_DISPOSAL_NOTE*/
 
@@ -729,6 +734,23 @@ CREATE TABLE IF NOT EXISTS `FA_BATCH` (
 
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_BATCH', 'RESERVE_PRICE', 'DECIMAL(19,2) DEFAULT 0', 'DISPOSAL_NOTE_ID');
 
+/*FA_COMMENTS*/
+
+CREATE TABLE IF NOT EXISTS `FA_COMMENTS` (
+	`COMMENTS_ID` INT(11) NOT NULL AUTO_INCREMENT,
+	`ENTITY_ID` int(11) DEFAULT NULL,
+    `ENTITY_TYPE_ID` int(11) DEFAULT NULL,
+	`COMMENTS` VARCHAR(4000) DEFAULT NULL,
+	`CREATED_BY` VARCHAR(50) DEFAULT NULL,
+	`CREATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`UPDATED_BY` VARCHAR(50) DEFAULT NULL,
+	`UPDATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
+	PRIMARY KEY (`COMMENTS_ID`)
+);
+
+
+
 
 CREATE TABLE IF NOT EXISTS `FA_DISPOSAL_APPROVAL` (
   `DISPOSAL_APPROVAL_ID` int(11) NOT NULL AUTO_INCREMENT,
@@ -755,6 +777,7 @@ CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_APPROVAL', 'APPROVAL
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_APPROVAL', 'ROLE_ID', 'INT(11) DEFAULT NULL', 'APPROVAL_GROUP_ID');
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_APPROVAL', 'IS_TRANSACTIONAL', 'tinyint(1) DEFAULT NULL', 'IS_FINANCE');
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_APPROVAL', 'IS_ARCHIVED', 'TINYINT(1) DEFAULT NULL', 'IS_ACTIVE');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_DISPOSAL_APPROVAL', 'IS_ADDITIONAL', 'TINYINT(1) DEFAULT NULL', 'IS_TRANSACTIONAL');
 
 /*FA_DISPOSAL_NOTE*/
 
@@ -956,6 +979,12 @@ CALL IDEM_SP_DDL_UTIL_RENAME_FIELD_IF_EXISTS ('FA_ESHIPPER', 'STATUS_ID', 'ESHIP
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'IS_FOR_SALE', 'TINYINT(1) DEFAULT NULL', 'ESHIPPER_STATUS_ID');
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'IS_SAP_PM_UPDATED', 'TINYINT(1) DEFAULT NULL', 'IS_FAR_UPDATED');
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'IS_ARCHIVED', 'TINYINT(1) DEFAULT NULL', 'IS_ACTIVE');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'INVOICE_TO', 'VARCHAR(255) DEFAULT NULL', 'IS_CHARGABLE');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'CURRENCY_ID','INT(11) DEFAULT NULL', 'INVOICE_TO');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'NARRATIVE','VARCHAR(4000) DEFAULT NULL', 'CURRENCY_ID');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'ADDITIONAL_COMMENT','VARCHAR(4000) DEFAULT NULL', 'NARRATIVE');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'AMOUNT','DECIMAL(19,2) DEFAULT NULL', 'CURRENCY_ID');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ESHIPPER', 'APPROVER','VARCHAR(255) DEFAULT NULL', 'AMOUNT');
 
 
 
@@ -1089,6 +1118,22 @@ CREATE TABLE IF NOT EXISTS `FA_INTEREST` (
 	`UPDATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
 	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
 	PRIMARY KEY (`INTREST_ID`)
+);
+
+/*FA_PROCESSING*/
+
+CREATE TABLE IF NOT EXISTS `FA_PROCESSING` (
+  `PROCESSING_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `ENTITY_TYPE_ID` int(11) DEFAULT NULL,
+  `ENTITY_ID` int(11) DEFAULT NULL,
+  `DESCRIPTION` varchar(255) DEFAULT NULL,
+  `STATUS_ID` int(11) DEFAULT NULL,
+  `CREATED_BY` varchar(255) DEFAULT NULL,
+  `CREATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `UPDATED_BY` varchar(255) DEFAULT NULL,
+  `UPDATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `IS_ACTIVE` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`PROCESSING_ID`)
 );
 
 /*FA_QUOTE*/
@@ -1421,6 +1466,7 @@ CREATE TABLE IF NOT EXISTS `FA_REF_CURRENCY` (
 
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_REF_CURRENCY', 'ISO_CODE', 'VARCHAR(255) DEFAULT NULL', 'NAME');
 CALL IDEM_SP_DDL_UTIL_DROP_FIELD_IF_EXISTS ('FA_REF_CURRENCY', 'SORT_ORDER');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_REF_CURRENCY', 'CURRENCY_SYMBOL', 'VARCHAR(255) DEFAULT NULL', 'ISO_CODE');
 
 /*FA_REF_DISPOSAL_NOTE_STATUS*/
 
@@ -1493,6 +1539,20 @@ CREATE TABLE IF NOT EXISTS `FA_REF_EQUIPMENT_IDENTIFIED` (
 	PRIMARY KEY (`EQUIPMENT_IDENTIFIED_ID`)
 );
 
+/*FA_REF_ESHIPPER_REQUEST_STATUS*/
+
+CREATE TABLE IF NOT EXISTS `FA_REF_ESHIPPER_REQUEST_STATUS` (
+	`ESHIPPER_REQUEST_STATUS_ID` INT(11) NOT NULL AUTO_INCREMENT,
+	`NAME` VARCHAR(255) DEFAULT NULL,
+	`SORT_ORDER` INT(11) DEFAULT NULL,
+	`CREATED_BY` VARCHAR(50) DEFAULT NULL,
+	`CREATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`UPDATED_BY` VARCHAR(50) DEFAULT NULL,
+	`UPDATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
+	PRIMARY KEY (`ESHIPPER_REQUEST_STATUS_ID`)
+);
+
 /*FA_REF_ESHIPPER_STATUS*/
 
 CREATE TABLE IF NOT EXISTS `FA_REF_ESHIPPER_STATUS` (
@@ -1533,6 +1593,20 @@ CREATE TABLE IF NOT EXISTS `FA_REF_ESTIMATED_COST_SOURCE` (
 	`UPDATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
 	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
 	PRIMARY KEY (`ESTIMATED_COST_SOURCE_ID`)
+);
+
+/*FA_REF_EXECUTION_LOG_STATUS*/
+
+CREATE TABLE IF NOT EXISTS `FA_REF_EXECUTION_LOG_STATUS` (
+  `EXECUTION_LOG_STATUS_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(255) DEFAULT NULL,
+  `SORT_ORDER` int(11) DEFAULT NULL,
+  `CREATED_BY` varchar(255) DEFAULT NULL,
+  `CREATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `UPDATED_BY` varchar(255) DEFAULT NULL,
+  `UPDATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `IS_ACTIVE` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`EXECUTION_LOG_STATUS_ID`)
 );
 
 /*FA_REF_GOVERNANCE_APPROVAL*/
@@ -2161,6 +2235,95 @@ CREATE TABLE IF NOT EXISTS `FA_STG_DISPOSAL_NOTE_TOTAL_COSTS` (
 	`TOTAL_ESTIMATED_NET_RETIREMENT_COST` DECIMAL(19,2) DEFAULT NULL,
 	PRIMARY KEY (`DISPOSAL_NOTE_ID`)
 	
+);
+
+/*FA_STG_REF_AREA*/
+
+CREATE TABLE IF NOT EXISTS `FA_STG_REF_AREA` (
+	`STG_AREA_ID` INT(11) NOT NULL AUTO_INCREMENT,
+	`BUILDING_CODE` VARCHAR(255) DEFAULT NULL,
+	`NAME` VARCHAR(255) DEFAULT NULL,
+	`DESCRIPTION` VARCHAR(255) DEFAULT NULL,
+	`SORT_ORDER` int(11) DEFAULT NULL,
+	`PROCESSING_ID` int(11) DEFAULT NULL,
+	`CREATED_BY` VARCHAR(50) DEFAULT NULL,
+	`CREATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`UPDATED_BY` VARCHAR(50) DEFAULT NULL,
+	`UPDATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
+	PRIMARY KEY (`STG_AREA_ID`)
+);
+
+
+/*FA_STG_REF_AREA_ZONE*/
+
+CREATE TABLE IF NOT EXISTS `FA_STG_REF_AREA_ZONE` (
+	`STG_REF_AREA_ZONE_ID` INT(11) NOT NULL AUTO_INCREMENT,
+	`AREA_CODE` VARCHAR(255) DEFAULT NULL,
+	`NAME` VARCHAR(255) DEFAULT NULL,
+	`DESCRIPTION` VARCHAR(255) DEFAULT NULL,
+	`SORT_ORDER` int(11) DEFAULT NULL,
+	`PROCESSING_ID` int(11) DEFAULT NULL,
+	`CREATED_BY` VARCHAR(50) DEFAULT NULL,
+	`CREATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`UPDATED_BY` VARCHAR(50) DEFAULT NULL,
+	`UPDATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
+	PRIMARY KEY (`STG_REF_AREA_ZONE_ID`)
+);
+/*FA_STG_REF_BUILDING*/
+
+CREATE TABLE IF NOT EXISTS `FA_STG_REF_BUILDING` (
+	`STG_BUILDING_ID` INT(11) NOT NULL AUTO_INCREMENT,
+	`PLANT_CODE` VARCHAR(255) DEFAULT NULL,
+	`NAME` VARCHAR(255) DEFAULT NULL,
+	`DESCRIPTION` VARCHAR(255) DEFAULT NULL,
+	`SORT_ORDER` int(11) DEFAULT NULL,
+	`PROCESSING_ID` int(11) DEFAULT NULL,
+	`CREATED_BY` VARCHAR(50) DEFAULT NULL,
+	`CREATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`UPDATED_BY` VARCHAR(50) DEFAULT NULL,
+	`UPDATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
+	PRIMARY KEY (`STG_BUILDING_ID`)
+);
+
+/*FA_STG_REF_PLANT*/
+
+CREATE TABLE IF NOT EXISTS `FA_STG_REF_PLANT` (
+  `STG_REF_PLANT_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `PLANT_CODE` varchar(255) DEFAULT NULL,
+  `NAME` varchar(255) DEFAULT NULL,
+  `SAP_PLANT_CODE` varchar(255) DEFAULT NULL,
+  `E_SHIPPER_PLANT_NAME` varchar(255) DEFAULT NULL,  
+  `IS_S4_APPLIED` varchar(255) DEFAULT NULL,
+  `SORT_ORDER` int(11) DEFAULT NULL,
+  `PROCESSING_ID` int(11) DEFAULT NULL,  
+  `CREATED_BY` varchar(255) DEFAULT NULL,
+  `CREATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `UPDATED_BY` varchar(255) DEFAULT NULL,
+  `UPDATED_ON` datetime NOT NULL DEFAULT current_timestamp(),
+  `IS_ACTIVE` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`STG_REF_PLANT_ID`)
+);
+
+
+
+/*FA_STG_REF_STATION*/
+
+CREATE TABLE IF NOT EXISTS `FA_STG_REF_STATION` (
+	`STG_REF_STATION_ID` INT(11) NOT NULL AUTO_INCREMENT,
+	`ZONE_CODE` VARCHAR(255) DEFAULT NULL,
+	`NAME` VARCHAR(255) DEFAULT NULL,
+	`DESCRIPTION` VARCHAR(255) DEFAULT NULL,
+	`SORT_ORDER` int(11) DEFAULT NULL,
+	`PROCESSING_ID` int(11) DEFAULT NULL,
+	`CREATED_BY` VARCHAR(50) DEFAULT NULL,
+	`CREATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`UPDATED_BY` VARCHAR(50) DEFAULT NULL,
+	`UPDATED_ON` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+	`IS_ACTIVE` TINYINT(1) NOT NULL DEFAULT 1,
+	PRIMARY KEY (`STG_REF_STATION_ID`)
 );
 
 /*FA_STG_UNSOLD_ASSETS*/
@@ -3414,6 +3577,32 @@ END$$
 DELIMITER ;
 
 /*END - FA_SP_GET_UNSOLD_ASSETS_FOR_EXPORT
+/*START - FA_SP_TRUNCATE_LOCATION_STG_DATA*/
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS FA_SP_TRUNCATE_LOCATION_STG_DATA;$$
+CREATE PROCEDURE FA_SP_TRUNCATE_LOCATION_STG_DATA ()
+BEGIN
+
+
+
+	/********************************************************************************
+	JIRA: APPIAN-17223
+	Created By: Sweety
+	Created On: 31/07/2025
+	*********************************************************************************/	
+
+	/*Implementation*/
+	TRUNCATE TABLE FA_STG_REF_PLANT;
+	TRUNCATE TABLE FA_STG_REF_BUILDING;
+	TRUNCATE TABLE FA_STG_REF_AREA;
+	TRUNCATE TABLE FA_STG_REF_AREA_ZONE;
+	TRUNCATE TABLE FA_STG_REF_STATION;
+
+END$$
+DELIMITER ;
+
+/*END - FA_SP_TRUNCATE_LOCATION_STG_DATA*/
 
 /*FA_REF_ACTIVITY_TYPE*/
 
@@ -5079,205 +5268,205 @@ INSERT INTO `FA_REF_COST_CENTER` (`COST_CENTER_ID`, `NAME`, `PROJECT_ID`, `SORT_
 
 TRUNCATE TABLE `FA_REF_CURRENCY`;
 
-INSERT INTO `FA_REF_CURRENCY` (`CURRENCY_ID`, `NAME`, `ISO_CODE`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
-(1, 'Arabic Dirham', 'AED', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(2, 'Afghani', 'AFN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(3, 'Lek', 'ALL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(4, 'Dram', 'AMD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(5, 'Netherlands Antillean Guilder', 'ANG', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(6, 'Kwanza', 'AOA', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(7, 'Argentine Peso', 'ARS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(8, 'Australian Dollar', 'AUD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(9, 'Guilder', 'AWG', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(10, 'Manat', 'AZN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(11, 'Convertible Mark', 'BAM', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(12, 'Barbadian Dollar', 'BBD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(13, 'Taka', 'BDT', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(14, 'Bulgarian Lev', 'BGN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(15, 'Bahrain Dinar', 'BHD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(16, 'Burundi Franc', 'BIF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(17, 'Bermudian Dollar', 'BMD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(18, 'Brunei Dollar', 'BND', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(19, 'Boliviano', 'BOB', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(20, 'Brazilian Real', 'BRL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(21, 'Bahamian Dollar', 'BSD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(22, 'Ngultrum', 'BTN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(23, 'Pula', 'BWP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(24, 'Belarus Rubel', 'BYR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(25, 'Belize Dollar', 'BZD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(26, 'Canadian Dollar', 'CAD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(27, 'Congolais Franc', 'CDF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(28, 'Swiss Franc', 'CHF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(29, 'Cook Dollar', 'CKD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(30, 'Chilean Peso', 'CLP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(31, 'Renminbi Yuan', 'CNY', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(32, 'Colombian Peso', 'COP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(33, 'Colón', 'CRC', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(34, 'Cuban Peso', 'CUP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(35, 'Cape Verdean Escudo', 'CVE', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(36, 'Czech Krone', 'CZK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(37, 'Djibouti Franc', 'DJF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(38, 'Danish Krone', 'DKK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(39, 'Dominican Peso', 'DOP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(40, 'Algerian Dinar', 'DZD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(41, 'Egypt Pound', 'EGP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(42, 'Nakfa', 'ERN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(43, 'Birr', 'ETB', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(44, 'Fiji Dollar', 'FJD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(45, 'Falklands Pound', 'FKP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(46, 'Faroese Krona', 'FOK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(47, 'Sterling Pound', 'GBP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(48, 'Georgian Lari', 'GEL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(49, 'Guernsey Pound', 'GGP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(50, 'Ghana Cedi', 'GHS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(51, 'Gibraltar Pound', 'GIP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(52, 'Dalasi', 'GMD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(53, 'Guinea Franc', 'GNF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(54, 'Quetzal', 'GTQ', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(55, 'Guyana Dollar', 'GYD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(56, 'Hong Kong Dollar', 'HKD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(57, 'Lempira', 'HNL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(58, 'Gourde', 'HTG', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(59, 'Hungarian Forint', 'HUF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(60, 'Indonesian Rupiah', 'IDR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(61, 'New Israeli Sheqel', 'ILS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(62, 'Manx Pound', 'IMP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(63, 'Indian Rupee', 'INR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(64, 'Iraqi Dinar', 'IQD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(65, 'Iranian Rial', 'IRR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(66, 'Icelandic Krone', 'ISK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(67, 'Jersey Sterling Pound', 'JEP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(68, 'Jamaica Dollar', 'JMD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(69, 'Jordanian Dinar', 'JOD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(70, 'Japanese Yen', 'JPY', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(71, 'Kenian Schilling', 'KES', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(72, 'Som', 'KGS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(73, 'Cambodian Riel', 'KHR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(74, 'Kiribati Dollar', 'KID', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(75, 'Comorian Franc', 'KMF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(76, 'North Korean Won', 'KPW', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(77, 'South Korean Won', 'KRW', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(78, 'Kuwaiti Dinar', 'KWD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(79, 'Cayman Dollar', 'KYD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(80, 'Tenge', 'KZT', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(81, 'Kip', 'LAK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(82, 'Lebanese Pound', 'LBP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(83, 'Sri Lanka Rupee', 'LKR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(84, 'Liberian Dollar', 'LRD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(85, 'Lesotho Loti', 'LSL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(86, 'Libyan Dinar', 'LYD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(87, 'Moroccan Dirham', 'MAD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(88, 'Moldovan Leu', 'MDL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(89, 'Malagasy Ariary', 'MGA', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(90, 'Denar', 'MKD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(91, 'Kyat', 'MMK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(92, 'Tugrik', 'MNT', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(93, 'Macanese Pataca', 'MOP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(94, 'Mauritanian Ouguiya', 'MRO', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(95, 'Mauritian Rupee', 'MUR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(96, 'Maldivian Rufiyaa', 'MVR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(97, 'Malawian Kwacha', 'MWK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(98, 'Mexican Peso', 'MXN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(99, 'Ringgit', 'MYR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(100, 'Metical', 'MZN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(101, 'Namibian Dollar', 'NAD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(102, 'Naira', 'NGN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(103, 'Córdoba Oro', 'NIO', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(104, 'Norwegian Krone', 'NOK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(105, 'Nepalese Rupee', 'NPR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(106, 'New Zealand Dollar', 'NZD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(107, 'Omani Rial', 'OMR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(108, 'Panamanian Balboa', 'PAB', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(109, 'Nuevo Sol', 'PEN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(110, 'Kina', 'PGK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(111, 'Philippine Peso', 'PHP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(112, 'Pakistanian Rupee', 'PKR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(113, 'Zloty', 'PLN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(114, 'Guaraní', 'PYG', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(115, 'Qatari Rial', 'QAR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(116, 'Romanian Leu', 'RON', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(117, 'Serbian Dinar', 'RSD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(118, 'Russian Rubel', 'RUB', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(119, 'Rwandan Franc', 'RWF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(120, 'Saudi Rial', 'SAR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(121, 'Salomon Dollar', 'SBD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(122, 'Seychelles Rupee', 'SCR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(123, 'Sudanese Pound', 'SDG', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(124, 'Swedish Krone', 'SEK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(125, 'Singapore Dollar', 'SGD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(126, 'St.-Helena Pound', 'SHP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(127, 'Leone', 'SLL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(128, 'Somalian Shilling', 'SOS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(129, 'Surinam Dollar', 'SRD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(130, 'South Sudanese Pound', 'SSP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(131, 'Dobra', 'STD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(132, 'Syrian Pound', 'SYP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(133, 'Swazi Lilangeni', 'SZL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(134, 'Thai Baht', 'THB', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(135, 'Somoni', 'TJS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(136, 'Turkmen Manat', 'TMT', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(137, 'Tunesian Dinar', 'TND', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(138, 'Pa\'anga', 'TOP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(139, 'Turkish Lira', 'TRY', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(140, 'Trinidad And Tobago Dollar', 'TTD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(141, 'Tuvaluan Dollar', 'TVD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(142, 'New Taiwan Dollar', 'TWD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(143, 'Tansanian Shilling', 'TZS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(144, 'Hrywnja', 'UAH', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(145, 'Ugandan Schilling', 'UGX', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(146, 'US Dollar', 'USD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(147, 'Uruguay Peso', 'UYU', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(148, 'Uzbekistan Sum', 'UZS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(149, 'Dong', 'VND', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(150, 'Vatu', 'VUV', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(151, 'Tala', 'WST', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(152, 'Central African Franc', 'XAF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(153, 'East Caribbean Dollar', 'XCD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(154, 'West African Franc', 'XOF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(155, 'Pacific Franc', 'XPF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(156, 'Jemen Rial', 'YER', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(157, 'South African Rand', 'ZAR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(158, 'Zambian Kwacha', 'ZMW', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(159, 'Zimbabwe Dollar', 'ZWL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(160, 'Euro', 'EUR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(161, 'Venezuela (Rebased^)', 'VEF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(162, 'Austral', 'ARA', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(163, 'Bulgarian Lev', 'BGL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(164, 'Belarus Rouble', 'BYB', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(165, 'Belarusian Ruble', 'BYN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(166, 'Chinese Renminbi (Offshore)', 'CNH', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(167, 'Cyprus Pound', 'CYP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(168, 'Croatian Kuna', 'HRK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(169, 'Maltese Lira', 'MTL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(170, 'Mexican Peso', 'MXP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(171, 'Philippine Peso', 'PES', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(172, 'Polish Złoty', 'PLZ', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(173, 'Romanian Leu', 'ROL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(174, 'Russian Ruble', 'RUR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(175, 'Slovenian Tolar', 'SIT', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(176, 'Slovak Koruna', 'SKK', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(177, 'Turkish Lira', 'TRL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(178, 'Uruguayan Peso', 'UYP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(179, 'Venezuelan Bolívar', 'VEB', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(180, 'Venezuelan Bolívar Soberano', 'VES', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(181, 'Yugoslavia New Dinar', 'YUM', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(182, 'Andorran Peseta', 'ADP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(183, 'Afghani', 'AFA', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(184, 'Australian dollar', 'AU5', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(185, 'Belgian Franc', 'BEF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(186, 'Deutschmark', 'DEM3', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(187, 'Ecuadorian Sucre', 'ECS', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(188, 'Peseta', 'ESP', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(189, 'Greek Drachma', 'GRD', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(190, 'Italian Lira', 'ITL', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(191, 'Luxembourg Francs', 'LUF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(192, 'Malagasy Franc', 'MGF', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(193, 'Mozambican Metical', 'MZM', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(194, 'Portuguese Escudo', 'PTE', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(195, 'Tajikistan Rouble', 'TJR', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(196, 'Turkmenistani Manat', 'TMM', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(197, 'Taiwan Dollar', 'TPE', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(198, 'Cryptocurrency of the Neutrino Protocol', 'USDN', 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+INSERT INTO `FA_REF_CURRENCY` (`CURRENCY_ID`, `NAME`, `ISO_CODE`, `CURRENCY_SYMBOL`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
+(1, 'Arabic Dirham', 'AED', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(2, 'Afghani', 'AFN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(3, 'Lek', 'ALL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(4, 'Dram', 'AMD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(5, 'Netherlands Antillean Guilder', 'ANG', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(6, 'Kwanza', 'AOA', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(7, 'Argentine Peso', 'ARS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(8, 'Australian Dollar', 'AUD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(9, 'Guilder', 'AWG', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(10, 'Manat', 'AZN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(11, 'Convertible Mark', 'BAM', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(12, 'Barbadian Dollar', 'BBD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(13, 'Taka', 'BDT', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(14, 'Bulgarian Lev', 'BGN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(15, 'Bahrain Dinar', 'BHD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(16, 'Burundi Franc', 'BIF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(17, 'Bermudian Dollar', 'BMD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(18, 'Brunei Dollar', 'BND', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(19, 'Boliviano', 'BOB', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(20, 'Brazilian Real', 'BRL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(21, 'Bahamian Dollar', 'BSD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(22, 'Ngultrum', 'BTN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(23, 'Pula', 'BWP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(24, 'Belarus Rubel', 'BYR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(25, 'Belize Dollar', 'BZD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(26, 'Canadian Dollar', 'CAD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(27, 'Congolais Franc', 'CDF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(28, 'Swiss Franc', 'CHF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(29, 'Cook Dollar', 'CKD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(30, 'Chilean Peso', 'CLP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(31, 'Renminbi Yuan', 'CNY', '¥', 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(32, 'Colombian Peso', 'COP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(33, 'Colón', 'CRC', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(34, 'Cuban Peso', 'CUP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(35, 'Cape Verdean Escudo', 'CVE', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(36, 'Czech Krone', 'CZK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(37, 'Djibouti Franc', 'DJF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(38, 'Danish Krone', 'DKK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(39, 'Dominican Peso', 'DOP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(40, 'Algerian Dinar', 'DZD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(41, 'Egypt Pound', 'EGP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(42, 'Nakfa', 'ERN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(43, 'Birr', 'ETB', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(44, 'Fiji Dollar', 'FJD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(45, 'Falklands Pound', 'FKP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(46, 'Faroese Krona', 'FOK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(47, 'Sterling Pound', 'GBP', '£', 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(48, 'Georgian Lari', 'GEL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(49, 'Guernsey Pound', 'GGP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(50, 'Ghana Cedi', 'GHS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(51, 'Gibraltar Pound', 'GIP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(52, 'Dalasi', 'GMD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(53, 'Guinea Franc', 'GNF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(54, 'Quetzal', 'GTQ', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(55, 'Guyana Dollar', 'GYD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(56, 'Hong Kong Dollar', 'HKD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(57, 'Lempira', 'HNL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(58, 'Gourde', 'HTG', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(59, 'Hungarian Forint', 'HUF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(60, 'Indonesian Rupiah', 'IDR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(61, 'New Israeli Sheqel', 'ILS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(62, 'Manx Pound', 'IMP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(63, 'Indian Rupee', 'INR', '₹', 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(64, 'Iraqi Dinar', 'IQD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(65, 'Iranian Rial', 'IRR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(66, 'Icelandic Krone', 'ISK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(67, 'Jersey Sterling Pound', 'JEP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(68, 'Jamaica Dollar', 'JMD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(69, 'Jordanian Dinar', 'JOD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(70, 'Japanese Yen', 'JPY', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(71, 'Kenian Schilling', 'KES', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(72, 'Som', 'KGS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(73, 'Cambodian Riel', 'KHR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(74, 'Kiribati Dollar', 'KID', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(75, 'Comorian Franc', 'KMF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(76, 'North Korean Won', 'KPW', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(77, 'South Korean Won', 'KRW', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(78, 'Kuwaiti Dinar', 'KWD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(79, 'Cayman Dollar', 'KYD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(80, 'Tenge', 'KZT', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(81, 'Kip', 'LAK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(82, 'Lebanese Pound', 'LBP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(83, 'Sri Lanka Rupee', 'LKR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(84, 'Liberian Dollar', 'LRD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(85, 'Lesotho Loti', 'LSL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(86, 'Libyan Dinar', 'LYD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(87, 'Moroccan Dirham', 'MAD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(88, 'Moldovan Leu', 'MDL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(89, 'Malagasy Ariary', 'MGA', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(90, 'Denar', 'MKD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(91, 'Kyat', 'MMK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(92, 'Tugrik', 'MNT', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(93, 'Macanese Pataca', 'MOP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(94, 'Mauritanian Ouguiya', 'MRO', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(95, 'Mauritian Rupee', 'MUR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(96, 'Maldivian Rufiyaa', 'MVR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(97, 'Malawian Kwacha', 'MWK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(98, 'Mexican Peso', 'MXN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(99, 'Ringgit', 'MYR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(100, 'Metical', 'MZN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(101, 'Namibian Dollar', 'NAD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(102, 'Naira', 'NGN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(103, 'Córdoba Oro', 'NIO', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(104, 'Norwegian Krone', 'NOK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(105, 'Nepalese Rupee', 'NPR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(106, 'New Zealand Dollar', 'NZD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(107, 'Omani Rial', 'OMR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(108, 'Panamanian Balboa', 'PAB', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(109, 'Nuevo Sol', 'PEN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(110, 'Kina', 'PGK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(111, 'Philippine Peso', 'PHP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(112, 'Pakistanian Rupee', 'PKR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(113, 'Zloty', 'PLN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(114, 'Guaraní', 'PYG', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(115, 'Qatari Rial', 'QAR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(116, 'Romanian Leu', 'RON', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(117, 'Serbian Dinar', 'RSD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(118, 'Russian Rubel', 'RUB', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(119, 'Rwandan Franc', 'RWF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(120, 'Saudi Rial', 'SAR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(121, 'Salomon Dollar', 'SBD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(122, 'Seychelles Rupee', 'SCR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(123, 'Sudanese Pound', 'SDG', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(124, 'Swedish Krone', 'SEK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(125, 'Singapore Dollar', 'SGD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(126, 'St.-Helena Pound', 'SHP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(127, 'Leone', 'SLL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(128, 'Somalian Shilling', 'SOS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(129, 'Surinam Dollar', 'SRD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(130, 'South Sudanese Pound', 'SSP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(131, 'Dobra', 'STD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(132, 'Syrian Pound', 'SYP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(133, 'Swazi Lilangeni', 'SZL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(134, 'Thai Baht', 'THB', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(135, 'Somoni', 'TJS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(136, 'Turkmen Manat', 'TMT', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(137, 'Tunesian Dinar', 'TND', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(138, 'Pa\'anga', 'TOP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(139, 'Turkish Lira', 'TRY', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(140, 'Trinidad And Tobago Dollar', 'TTD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(141, 'Tuvaluan Dollar', 'TVD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(142, 'New Taiwan Dollar', 'TWD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(143, 'Tansanian Shilling', 'TZS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(144, 'Hrywnja', 'UAH', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(145, 'Ugandan Schilling', 'UGX', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(146, 'US Dollar', 'USD', '$', 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(147, 'Uruguay Peso', 'UYU', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(148, 'Uzbekistan Sum', 'UZS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(149, 'Dong', 'VND', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(150, 'Vatu', 'VUV', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(151, 'Tala', 'WST', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(152, 'Central African Franc', 'XAF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(153, 'East Caribbean Dollar', 'XCD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(154, 'West African Franc', 'XOF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(155, 'Pacific Franc', 'XPF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(156, 'Jemen Rial', 'YER', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(157, 'South African Rand', 'ZAR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(158, 'Zambian Kwacha', 'ZMW', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(159, 'Zimbabwe Dollar', 'ZWL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(160, 'Euro', 'EUR', '€', 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(161, 'Venezuela (Rebased^)', 'VEF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(162, 'Austral', 'ARA', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(163, 'Bulgarian Lev', 'BGL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(164, 'Belarus Rouble', 'BYB', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(165, 'Belarusian Ruble', 'BYN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(166, 'Chinese Renminbi (Offshore)', 'CNH', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(167, 'Cyprus Pound', 'CYP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(168, 'Croatian Kuna', 'HRK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(169, 'Maltese Lira', 'MTL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(170, 'Mexican Peso', 'MXP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(171, 'Philippine Peso', 'PES', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(172, 'Polish Złoty', 'PLZ', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(173, 'Romanian Leu', 'ROL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(174, 'Russian Ruble', 'RUR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(175, 'Slovenian Tolar', 'SIT', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(176, 'Slovak Koruna', 'SKK', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(177, 'Turkish Lira', 'TRL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(178, 'Uruguayan Peso', 'UYP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(179, 'Venezuelan Bolívar', 'VEB', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(180, 'Venezuelan Bolívar Soberano', 'VES', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(181, 'Yugoslavia New Dinar', 'YUM', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(182, 'Andorran Peseta', 'ADP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(183, 'Afghani', 'AFA', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(184, 'Australian dollar', 'AU5', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(185, 'Belgian Franc', 'BEF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(186, 'Deutschmark', 'DEM3', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(187, 'Ecuadorian Sucre', 'ECS', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(188, 'Peseta', 'ESP', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(189, 'Greek Drachma', 'GRD', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(190, 'Italian Lira', 'ITL', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(191, 'Luxembourg Francs', 'LUF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(192, 'Malagasy Franc', 'MGF', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(193, 'Mozambican Metical', 'MZM', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(194, 'Portuguese Escudo', 'PTE', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(195, 'Tajikistan Rouble', 'TJR', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(196, 'Turkmenistani Manat', 'TMM', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(197, 'Taiwan Dollar', 'TPE', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1),
+(198, 'Cryptocurrency of the Neutrino Protocol', 'USDN', NULL, 'srajawat', '2025-07-30 15:01:24', 'srajawat', '2025-07-30 15:01:24', 1);
 
 /*FA_REF_DISPOSAL_NOTE_STATUS*/
 
@@ -5371,20 +5560,43 @@ INSERT INTO `FA_REF_EQUIPMENT_IDENTIFIED` (`EQUIPMENT_IDENTIFIED_ID`, `NAME`, `S
 (4, 'Potential for similar or replacement items', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (5, 'No longer required', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
+/*FA_REF_ESHIPPER_REQUEST_STATUS*/
+
+TRUNCATE TABLE `FA_REF_ESHIPPER_REQUEST_STATUS`;
+
+INSERT INTO `FA_REF_ESHIPPER_REQUEST_STATUS` (`ESHIPPER_REQUEST_STATUS_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
+(1, 'Pending for GFS Approval', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(2, 'Incomplete', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 'Security Checked', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(4, 'Awaiting for Exit', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(5, 'Awaiting for Destination Receive', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(6, 'Cancelled', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(7, 'Awaiting Print', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+
+
+
+
+
+
 /*FA_REF_ESHIPPER_STATUS*/
 
 TRUNCATE TABLE `FA_REF_ESHIPPER_STATUS`;
 
 INSERT INTO `FA_REF_ESHIPPER_STATUS` (`ESHIPPER_STATUS_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
 (1, 'Submitted', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(2, 'Approved by GFS', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(3, 'Rejected By GFS', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(4, 'Printed', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(5, 'Security Checked', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(6, 'Closed', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(7, 'Cancelled', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(8, 'Auto Closed', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(9, 'Rejected', 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(2, 'Approved by GFS', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 'Rejected By GFS', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(4, 'Printed', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(5, 'Security Checked', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(6, 'Closed', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(7, 'Cancelled', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(8, 'Auto Closed', 9, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(9, 'Rejected', 10, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(10, 'Pending for GFS Approval', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+
+
+
+
 
 
 /*FA_REF_ESHIPPER_TYPE*/
@@ -5408,6 +5620,19 @@ INSERT INTO `FA_REF_ESTIMATED_COST_SOURCE` (`ESTIMATED_COST_SOURCE_ID`, `NAME`, 
 (5, 'PAN19', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (6, 'PAN20', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (7, 'Other', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+
+/*FA_REF_EXECUTION_LOG_STATUS*/
+
+TRUNCATE TABLE `FA_REF_EXECUTION_LOG_STATUS`;
+
+INSERT INTO `FA_REF_EXECUTION_LOG_STATUS` (`EXECUTION_LOG_STATUS_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
+(1, 'Started', 1, 'sgantaya', '2025-07-21 08:51:51', 'sgantaya', '2025-07-21 08:51:51', 1),
+(2, 'Loaded', 2, 'sgantaya', '2025-07-21 08:51:51', 'sgantaya', '2025-07-21 08:51:51', 1),
+(3, 'Validated', 3, 'sgantaya', '2025-07-21 08:51:51', 'sgantaya', '2025-07-21 08:51:51', 1),
+(4, 'Ingestion In Progress', 4, 'sgantaya', '2025-07-21 08:51:51', 'sgantaya', '2025-07-21 08:51:51', 1),
+(5, 'Ingested', 5, 'sgantaya', '2025-07-21 08:51:51', 'sgantaya', '2025-07-21 08:51:51', 1),
+(6, 'Exception', 6, 'sgantaya', '2025-07-21 08:51:51', 'sgantaya', '2025-07-21 08:51:51', 1),
+(7, 'Timeout', 7, 'sgantaya', '2025-07-21 08:51:51', 'sgantaya', '2025-07-21 08:51:51', 1);
 
 /*FA_REF_GOVERNANCE_APPROVAL*/
 
@@ -6408,7 +6633,8 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (28, 'Raise E-shipper for Remaining Asset(s) in Eshipper', 28, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1),
 (29, 'Update SAP PM', 29, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (30, 'Select Approvers for Sale Value Acknowledgement', 30, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(31, 'Review Sale Offer Value', 31, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(31, 'Review Sale Offer Value', 31, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(32, 'Query for Sale Value', 32, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 /*FA_REF_VEHICLE_LINE*/
 
 TRUNCATE TABLE `FA_REF_VEHICLE_LINE`;

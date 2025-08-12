@@ -458,6 +458,7 @@ CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'SUPPLIER_NAME','VARC
 CALL IDEM_SP_DDL_UTIL_MODIFY_FIELD_IF_EXISTS ('FA_ASSET', 'FAR_NUMBER', 'varchar(255)', 'INITIAL_ASSET_COST');
 CALL IDEM_SP_DDL_UTIL_MODIFY_FIELD_IF_EXISTS ('FA_ASSET', 'ASSET_SUB', 'varchar(255)', 'PARENT_ASSET_ID');
 CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'ASSET_COUNT', 'INT(11) DEFAULT NULL', 'COMMENTS');
+CALL IDEM_SP_DDL_UTIL_ADD_FIELD_IF_NOT_EXISTS ('FA_ASSET', 'WBS_ELEMENT_COST', 'VARCHAR(255) DEFAULT NULL', 'WBS_ELEMENT');
 
 /*FA_ASSET_DISPOSAL_NOTE*/
 
@@ -5569,13 +5570,14 @@ INSERT INTO `FA_REF_EQUIPMENT_IDENTIFIED` (`EQUIPMENT_IDENTIFIED_ID`, `NAME`, `S
 TRUNCATE TABLE `FA_REF_ESHIPPER_REQUEST_STATUS`;
 
 INSERT INTO `FA_REF_ESHIPPER_REQUEST_STATUS` (`ESHIPPER_REQUEST_STATUS_ID`, `NAME`, `SORT_ORDER`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`, `IS_ACTIVE`) VALUES
-(1, 'Pending for GFS Approval', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(2, 'Incomplete', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(3, 'Security Checked', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(4, 'Awaiting for Exit', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(5, 'Awaiting for Destination Receive', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(6, 'Cancelled', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(7, 'Awaiting Print', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(1, 'Pending for Business Approval', 1, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(2, 'Pending for GFS Approval', 2, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(3, 'Incomplete', 3, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(4, 'Security Checked', 4, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(5, 'Awaiting for Exit', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(6, 'Awaiting for Destination Receive', 6, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(7, 'Cancelled', 7, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(8, 'Awaiting Print', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
 
 
 

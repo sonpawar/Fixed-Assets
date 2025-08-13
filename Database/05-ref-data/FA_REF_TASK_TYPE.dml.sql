@@ -35,4 +35,7 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (29, 'Update SAP PM', 29, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (30, 'Select Approvers for Sale Value Acknowledgement', 30, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (31, 'Review Sale Offer Value', 31, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(32, 'Query for Sale Value', 32, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1);
+(32, 'Query for Sale Value', 32, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(33, 'Bulk Upload SAP PM Review', 33, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1),
+(34, 'Bulk Upload FA Finance Review', 34, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1),
+(35, 'Bulk Upload ME Review', 35, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1);

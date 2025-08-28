@@ -6850,7 +6850,8 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (32, 'Query for Sale Value', 32, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (33, 'Bulk Upload SAP PM Review', 33, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1),
 (34, 'Bulk Upload FA Finance Review', 34, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1),
-(35, 'Bulk Upload ME Review', 35, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1);
+(35, 'Bulk Upload ME Review', 35, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1),
+(36, 'Update Request Status', 36, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1);
 /*FA_REF_VEHICLE_LINE*/
 
 TRUNCATE TABLE `FA_REF_VEHICLE_LINE`;

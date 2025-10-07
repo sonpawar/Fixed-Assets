@@ -3810,7 +3810,10 @@ END$$
 DELIMITER ;
 
 /*END - FA_SP_TRUNCATE_LOCATION_STG_DATA*/
+/*START - FA_SP_UPDATE_NETBOOK_VALUE*/
+
 DELIMITER $$
+DROP PROCEDURE IF EXISTS FA_SP_UPDATE_NETBOOK_VALUE;$$
 CREATE DEFINER=`dbadmin`@`%` PROCEDURE `FA_SP_UPDATE_NETBOOK_VALUE`(OUT `OUT_IS_EXECUTION_COMPLETE` TINYINT, OUT `OUT_ERROR_MESSAGE` VARCHAR(4000))
 
 
@@ -6926,7 +6929,7 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (19, 'Respond to the Buyer Message', 19, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (20, 'Add Estimated Asset Dispose of Date', 20, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (21, 'Add Actual Asset Dispose of Date', 21, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(22, 'Review Quotes', 22, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(22, 'Review Sale Offer', 22, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (23, 'Acknowledge Offer for Sale', 23, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (24, 'Upload Sales Agreement', 24, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (25, 'Add E-tracker Number', 25, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),

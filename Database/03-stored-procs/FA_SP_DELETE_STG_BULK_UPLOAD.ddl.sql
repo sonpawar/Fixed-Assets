@@ -1,0 +1,43 @@
+/*START - FA_SP_DELETE_STG_BULK_UPLOAD*/
+
+DELIMITER $$
+DROP PROCEDURE IF EXISTS FA_SP_DELETE_STG_BULK_UPLOAD;$$
+CREATE PROCEDURE FA_SP_DELETE_STG_BULK_UPLOAD (IN IN_BULK_UPLOAD_ID VARCHAR(255), OUT OUT_IS_EXECUTION_COMPLETE TINYINT(1), OUT OUT_ERROR_MESSAGE VARCHAR(4000))
+BEGIN
+
+
+
+	/********************************************************************************
+	JIRA: DAIOAUTL-3351
+	Created By: Harsh
+	Created On: 18/08/2025
+	*********************************************************************************/
+	
+	/*Declare exit handlers to enable rollback of transaction ON error/warning*/
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+
+	BEGIN
+		GET DIAGNOSTICS CONDITION 1 @sqlstate = RETURNED_SQLSTATE, @errno = MYSQL_ERRNO, @errtext = MESSAGE_TEXT;
+		SET OUT_IS_EXECUTION_COMPLETE = 0;
+		SET OUT_ERROR_MESSAGE = @errtext;
+		ROLLBACK;
+	END;
+	
+	/*Implementation*/
+	CASE WHEN IFNULL(IN_BULK_UPLOAD_ID, 0) = 0
+	THEN
+        BEGIN
+        END ;
+    ELSE        
+        BEGIN
+			DELETE FROM FA_STG_ASSET_BULK_UPLOAD WHERE BULK_UPLOAD_ID = IN_BULK_UPLOAD_ID;
+		END;
+	END CASE;
+	
+	COMMIT;
+	SET OUT_IS_EXECUTION_COMPLETE = 1;
+	
+END$$
+DELIMITER ;
+
+/*END - FA_SP_DELETE_STG_BULK_UPLOAD*/

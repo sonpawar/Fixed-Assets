@@ -11,7 +11,7 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (5, 'Confirm Functional Location of Assets', 5, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (6, 'Update Transport Information', 6, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (7, 'Update Functional Location', 7, 'agupta67', CURRENT_TIMESTAMP(), 'agupta67', CURRENT_TIMESTAMP(), 0),
-(8, 'Update Fixed Asset Register for Assets', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(8, 'Update Fixed Asset Register', 8, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (9, 'Update Transport Information for Returned Asset(s) in Request', 9, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (10, 'Raise E-shipper for Returned Asset(s) in Request', 10, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
 (11, 'Confirm Functional Location of Returned Assets in E-Shipper', 11, 'trandal1', CURRENT_TIMESTAMP(), 'trandal1', CURRENT_TIMESTAMP(), 1),
@@ -25,7 +25,7 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (19, 'Respond to the Buyer Message', 19, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (20, 'Add Estimated Asset Dispose of Date', 20, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (21, 'Add Actual Asset Dispose of Date', 21, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
-(22, 'Review Quotes', 22, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
+(22, 'Review Sale Offer', 22, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (23, 'Acknowledge Offer for Sale', 23, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (24, 'Upload Sales Agreement', 24, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (25, 'Add E-tracker Number', 25, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
@@ -38,4 +38,5 @@ INSERT INTO `FA_REF_TASK_TYPE` (`TASK_TYPE_ID`, `NAME`, `SORT_ORDER`, `CREATED_B
 (32, 'Query for Sale Value', 32, 'srajawat', CURRENT_TIMESTAMP(), 'srajawat', CURRENT_TIMESTAMP(), 1),
 (33, 'Bulk Upload SAP PM Review', 33, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1),
 (34, 'Bulk Upload FA Finance Review', 34, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1),
-(35, 'Bulk Upload ME Review', 35, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1);
+(35, 'Bulk Upload ME Review', 35, 'hkumar21', CURRENT_TIMESTAMP(), 'hkumar21', CURRENT_TIMESTAMP(), 1),
+(36, 'Update Request Status', 36, 'spawar26', CURRENT_TIMESTAMP(), 'spawar26', CURRENT_TIMESTAMP(), 1);
